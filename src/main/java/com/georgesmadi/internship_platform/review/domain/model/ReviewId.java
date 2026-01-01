@@ -16,8 +16,8 @@ public class ReviewId {
         return new ReviewId(UUID.randomUUID());
     }
 
-    public static ReviewId fromPrimitives(String id) {
-        return  new ReviewId(UUID.fromString(id));
+    public static ReviewId fromPrimitives(String value) {
+        return  new ReviewId(UUID.fromString(value));
     }
 
 }

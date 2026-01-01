@@ -9,14 +9,9 @@ import java.util.UUID;
 @Getter
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public class CompanyId {
+    private final UUID value;
 
-    private final UUID companyId;
-
-    public static CompanyId create() {
-        return new CompanyId(UUID.randomUUID());
-    }
-
-    public static CompanyId fromPrimitives(String id) {
-        return new CompanyId(UUID.fromString(id));
+    public static CompanyId fromPrimitives(String value) {
+        return new CompanyId(UUID.fromString(value));
     }
 }

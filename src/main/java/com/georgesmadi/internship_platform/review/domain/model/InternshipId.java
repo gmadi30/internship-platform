@@ -12,11 +12,7 @@ public class InternshipId {
 
     private final UUID value;
 
-    public static InternshipId create() {
-        return new InternshipId(UUID.randomUUID());
-    }
-
-    public static InternshipId fromPrimitives(String id) {
-        return new InternshipId(UUID.fromString(id));
+    public static InternshipId fromPrimitives(String value) {
+        return new InternshipId(UUID.fromString(value));
     }
 }

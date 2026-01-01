@@ -1,7 +1,7 @@
 package com.georgesmadi.internship_platform.review.domain.enums;
 
 public enum ReviewStatus {
-    PENDING_MODEATION,
+    PENDING_MODERATION,
     APPROVED,
     REJECTED
 }
