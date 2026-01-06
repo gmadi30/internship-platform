@@ -20,7 +20,7 @@ public record RetrieveReviewResponse(
                 review.getId().toString(),
                 review.getInternId().toString(),
                 review.getCompanyId().toString(),
-                review.getInternshipId().toString(),
+                review.getInternshipId().map(Object::toString).orElse(null),
                 review.getRating(),
                 review.getComment(),
                 review.getStatus().value(),

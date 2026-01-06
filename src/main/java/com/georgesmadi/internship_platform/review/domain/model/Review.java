@@ -1,5 +1,6 @@
 package com.georgesmadi.internship_platform.review.domain.model;
 
+import com.georgesmadi.internship_platform.company.domain.model.CompanyId;
 import com.georgesmadi.internship_platform.intern.model.InternId;
 import com.georgesmadi.internship_platform.review.domain.enums.ReviewStatus;
 import lombok.AccessLevel;
@@ -11,6 +12,7 @@ import java.util.UUID;
 
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public class Review {
+
     private final ReviewId id;
     private final InternshipId internshipId;
     private final InternId internId;

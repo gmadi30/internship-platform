@@ -1,6 +1,7 @@
 package com.georgesmadi.internship_platform.review.infrastructure.clients;
 
 import com.georgesmadi.internship_platform.commons.domain.model.DomainPage;
+import com.georgesmadi.internship_platform.company.domain.model.CompanyId;
 import com.georgesmadi.internship_platform.intern.model.InternId;
 import com.georgesmadi.internship_platform.review.domain.enums.ReviewStatus;
 import com.georgesmadi.internship_platform.review.domain.exceptions.ReviewNotFoundException;

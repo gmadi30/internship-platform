@@ -1,5 +1,6 @@
 package com.georgesmadi.internship_platform.review.application.commands;
 
+import com.georgesmadi.internship_platform.company.domain.model.CompanyId;
 import com.georgesmadi.internship_platform.intern.model.InternId;
 import com.georgesmadi.internship_platform.review.domain.model.*;
 

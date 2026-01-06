@@ -1,8 +1,12 @@
 package com.georgesmadi.internship_platform.intern.model;
 
+import lombok.Getter;
+
 import java.util.Arrays;
 
+@Getter
 public enum InternVerificationStatus {
+
     UNVERIFIED("UNVERIFIED"),
     VERIFIED("VERIFIED");
 
@@ -11,8 +15,6 @@ public enum InternVerificationStatus {
     InternVerificationStatus(String value) {
         this.value = value;
     }
-
-    public String value() { return value; }
 
     public static InternVerificationStatus from(String value) {
         return Arrays.stream(values())
