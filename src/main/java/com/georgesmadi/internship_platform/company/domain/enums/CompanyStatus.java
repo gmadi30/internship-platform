@@ -1,4 +1,4 @@
-package com.georgesmadi.internship_platform.company.domain.model;
+package com.georgesmadi.internship_platform.company.domain.enums;
 
 import lombok.Getter;
 

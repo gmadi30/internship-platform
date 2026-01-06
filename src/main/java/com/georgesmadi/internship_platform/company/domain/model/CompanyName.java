@@ -1,14 +1,18 @@
 package com.georgesmadi.internship_platform.company.domain.model;
 
-import lombok.Getter;
+import com.georgesmadi.internship_platform.company.domain.exceptions.InvalidCompanyNameException;
 
-@Getter
-public class CompanyName {
+public record CompanyName(String value) {
 
-    private final String value;
+    public CompanyName {
+        if (value == null || value.isBlank()) {
+            throw new InvalidCompanyNameException("Description cannot be null or empty");
+        }
 
-    public CompanyName(String value) {
-        this.value = value;
+        if (value.length() < 2 || value.length() > 100) {
+            throw new InvalidCompanyNameException("Length must be between 2 and 100 characters");
+        }
+
     }
 
     public static CompanyName fromPrimitives(String value) {

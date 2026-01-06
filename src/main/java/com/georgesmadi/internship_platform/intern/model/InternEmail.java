@@ -26,7 +26,6 @@ public class InternEmail {
     }
 
     private boolean isValidEmail(String email) {
-        // Simple regex for demonstration; replace with stricter one if desired
         return email.matches(EMAIL_REGEX);
     }
 }

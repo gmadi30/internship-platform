@@ -1,5 +1,7 @@
 package com.georgesmadi.internship_platform.company.domain.model;
 
+import com.georgesmadi.internship_platform.company.domain.enums.CompanyClaimStatus;
+import com.georgesmadi.internship_platform.company.domain.enums.CompanyStatus;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 
@@ -37,7 +39,7 @@ public class Company {
 
     public CompanyClaimStatus getClaimStatus() { return this.claimStatus; }
 
-    public String getName() { return this.info.getName().getValue(); }
+    public String getName() { return this.info.getName().value(); }
 
     public String getDescription() { return this.info.getDescription().getValue(); }
 
