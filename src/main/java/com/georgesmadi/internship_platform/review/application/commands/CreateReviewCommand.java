@@ -1,15 +1,33 @@
 package com.georgesmadi.internship_platform.review.application.commands;
 
+import com.georgesmadi.internship_platform.intern.model.InternId;
 import com.georgesmadi.internship_platform.review.domain.model.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
 
-@AllArgsConstructor(staticName = "create")
-@Getter
-public class CreateReviewCommand {
-    private final ReviewId id;
-    private final InternshipId internshipId;
-    private final InternId internId;
-    private final CompanyId companyId;
-    private final ReviewInfo information;
+import java.time.Instant;
+
+
+public record CreateReviewCommand(
+        InternshipId internshipId,
+        InternId internId,
+        CompanyId companyId,
+        ReviewInfo information) {
+
+    public static CreateReviewCommand create(
+            String internshipId,
+            String internId,
+            String companyId,
+            int rating,
+            String comment
+    ) {
+        return new CreateReviewCommand(
+                InternshipId.fromPrimitives(internshipId),
+                InternId.fromPrimitives(internId),
+                CompanyId.fromPrimitives(companyId),
+                ReviewInfo.fromPrimitives(
+                        rating,
+                        comment,
+                        Instant.now()
+                )
+        );
+    }
 }
