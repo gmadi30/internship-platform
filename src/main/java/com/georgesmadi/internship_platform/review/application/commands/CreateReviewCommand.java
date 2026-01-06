@@ -4,6 +4,7 @@ import com.georgesmadi.internship_platform.intern.model.InternId;
 import com.georgesmadi.internship_platform.review.domain.model.*;
 
 import java.time.Instant;
+import java.util.UUID;
 
 
 public record CreateReviewCommand(
@@ -20,9 +21,9 @@ public record CreateReviewCommand(
             String comment
     ) {
         return new CreateReviewCommand(
-                InternshipId.fromPrimitives(internshipId),
-                InternId.fromPrimitives(internId),
-                CompanyId.fromPrimitives(companyId),
+                InternshipId.fromPrimitives(UUID.fromString(internshipId)),
+                InternId.fromPrimitives(UUID.fromString(internId)),
+                CompanyId.fromPrimitives(UUID.fromString(companyId)),
                 ReviewInfo.fromPrimitives(
                         rating,
                         comment,

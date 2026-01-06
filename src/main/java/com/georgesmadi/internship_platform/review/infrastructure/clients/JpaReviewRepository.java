@@ -1,5 +1,6 @@
 package com.georgesmadi.internship_platform.review.infrastructure.clients;
 
+import com.georgesmadi.internship_platform.commons.domain.model.DomainPage;
 import com.georgesmadi.internship_platform.intern.model.InternId;
 import com.georgesmadi.internship_platform.review.domain.enums.ReviewStatus;
 import com.georgesmadi.internship_platform.review.domain.exceptions.ReviewNotFoundException;
@@ -7,7 +8,11 @@ import com.georgesmadi.internship_platform.review.domain.model.*;
 import com.georgesmadi.internship_platform.review.domain.repositories.ReviewRepository;
 import com.georgesmadi.internship_platform.review.infrastructure.entity.ReviewEntity;
 import com.georgesmadi.internship_platform.review.infrastructure.repositories.SpringDataReviewRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 @Repository
 public class JpaReviewRepository implements ReviewRepository {
@@ -36,17 +41,17 @@ public class JpaReviewRepository implements ReviewRepository {
         reviewEntity.setComment(review.getComment());
 
         ReviewEntity save = jpaRepository.save(reviewEntity);
-        return ReviewId.fromPrimitives(save.getId().toString());
+        return ReviewId.fromPrimitives(save.getId());
     }
 
     @Override
     public Review findById(ReviewId id) {
         return jpaRepository.findById(id.getValue()).map(
                 entity -> Review.fromPrimitives(
-                        ReviewId.fromPrimitives(entity.getId().toString()),
-                        InternshipId.fromPrimitives(entity.getInternshipId().toString()),
-                        InternId.fromPrimitives(entity.getInternId().toString()),
-                        CompanyId.fromPrimitives(entity.getCompanyId().toString()),
+                        ReviewId.fromPrimitives(entity.getId()),
+                        InternshipId.fromPrimitives(entity.getInternshipId()),
+                        InternId.fromPrimitives(entity.getInternId()),
+                        CompanyId.fromPrimitives(entity.getCompanyId()),
                         ReviewStatus.from(entity.getStatus().value()),
                         ReviewInfo.fromPrimitives(
                                 entity.getRating(),
@@ -55,5 +60,32 @@ public class JpaReviewRepository implements ReviewRepository {
                         )
                 )
         ).orElseThrow(ReviewNotFoundException::new);
+    }
+
+    @Override
+    public DomainPage<Review> findAll(int page, int size) {
+        Page<ReviewEntity> pageResult = jpaRepository.findAll(PageRequest.of(page, size));
+
+        List<Review> reviews = pageResult.getContent().stream()
+                .map(entity -> Review.fromPrimitives(
+                        ReviewId.fromPrimitives(entity.getId()),
+                        InternshipId.fromPrimitives(entity.getInternshipId()),
+                        InternId.fromPrimitives(entity.getInternId()),
+                        CompanyId.fromPrimitives(entity.getCompanyId()),
+                        entity.getStatus(),
+                        ReviewInfo.fromPrimitives(
+                                entity.getRating(),
+                                entity.getComment(),
+                                entity.getCreatedAt()
+                        )
+                ))
+                .toList();
+
+        return new DomainPage<>(
+                reviews,
+                pageResult.getNumber(),
+                pageResult.getSize(),
+                pageResult.getTotalElements()
+        );
     }
 }

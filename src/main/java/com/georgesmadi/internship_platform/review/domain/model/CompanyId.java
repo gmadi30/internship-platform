@@ -11,7 +11,7 @@ import java.util.UUID;
 public class CompanyId {
     private final UUID value;
 
-    public static CompanyId fromPrimitives(String value) {
-        return new CompanyId(UUID.fromString(value));
+    public static CompanyId fromPrimitives(UUID value) {
+        return new CompanyId(value);
     }
 }

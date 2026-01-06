@@ -2,6 +2,7 @@ package com.georgesmadi.internship_platform.review.infrastructure.configurations
 
 import com.georgesmadi.internship_platform.intern.application.services.RetrieveInternUseCase;
 import com.georgesmadi.internship_platform.review.application.services.CreateReviewUseCase;
+import com.georgesmadi.internship_platform.review.application.services.RetrieveAllReviewsUseCase;
 import com.georgesmadi.internship_platform.review.application.services.RetrieveReviewUseCase;
 import com.georgesmadi.internship_platform.review.domain.repositories.ReviewRepository;
 import com.georgesmadi.internship_platform.review.domain.services.ReviewUniquenessPolicy;
@@ -27,5 +28,10 @@ public class ReviewConfiguration {
     @Bean
     public RetrieveReviewUseCase retrieveReviewUseCase(ReviewRepository reviewRepository) {
         return new RetrieveReviewUseCase(reviewRepository);
+    }
+
+    @Bean
+    public RetrieveAllReviewsUseCase retrieveAllReviewsUseCase(ReviewRepository reviewRepository) {
+        return new RetrieveAllReviewsUseCase(reviewRepository);
     }
 }

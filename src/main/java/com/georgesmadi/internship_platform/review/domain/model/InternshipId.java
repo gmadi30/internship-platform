@@ -11,9 +11,8 @@ public class InternshipId {
         this.value = value;
     }
 
-    public static InternshipId fromPrimitives(String value) {
-        if (value == null || value.isEmpty()) return null;
-        return new InternshipId(UUID.fromString(value));
+    public static InternshipId fromPrimitives(UUID value) {
+        return new InternshipId(value);
     }
 
     public Optional<UUID> getValue() {

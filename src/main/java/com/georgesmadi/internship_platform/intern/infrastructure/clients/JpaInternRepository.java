@@ -14,7 +14,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.UUID;
 
 @Repository
 public class JpaInternRepository implements InternRepository {
@@ -38,14 +37,14 @@ public class JpaInternRepository implements InternRepository {
 
         InternEntity save = internRepository.save(internEntity);
 
-        return InternId.fromPrimitives(save.getId().toString());
+        return InternId.fromPrimitives(save.getId());
     }
 
     @Override
     public Intern findById(InternId id) {
         return internRepository.findById(id.getValue())
                 .map(entity -> Intern.fromPrimitives(
-                        InternId.fromPrimitives(entity.getId().toString()),
+                        InternId.fromPrimitives(entity.getId()),
                         InternName.fromPrimitives(entity.getName(), entity.getLastName()),
                         InternEmail.fromPrimitives(entity.getEmail()),
                         entity.getVerificationStatus(),
@@ -62,7 +61,7 @@ public class JpaInternRepository implements InternRepository {
 
         List<Intern> interns = pageResult.getContent().stream()
                 .map(entity -> Intern.fromPrimitives(
-                        InternId.fromPrimitives(entity.getId().toString()),
+                        InternId.fromPrimitives(entity.getId()),
                         InternName.fromPrimitives(entity.getName(), entity.getLastName()),
                         InternEmail.fromPrimitives(entity.getEmail()),
                         entity.getVerificationStatus(),

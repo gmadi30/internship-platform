@@ -13,8 +13,8 @@ public class InternId {
     public static InternId create() {
         return new InternId(UUID.randomUUID());
     }
-    public static InternId fromPrimitives(String value) {
-        return new InternId(UUID.fromString(value));
+    public static InternId fromPrimitives(UUID value) {
+        return new InternId(value);
     }
 
     public UUID getValue() {
